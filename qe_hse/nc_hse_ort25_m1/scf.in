@@ -1,0 +1,72 @@
+! cubanite CuFe2S3, nc_hse_ort25_m1, experimental cell, relaxed Pcmn plus 0.25 of the P2_1 2_1 2_1 distortion. Written by qe_hse/make_hse.py
+&CONTROL
+   calculation = 'scf'
+   prefix = 'cub_nc_hse_ort25_m1'
+   outdir = './tmp'
+   pseudo_dir = '../pseudo'
+   verbosity = 'high'
+   disk_io = 'low'
+   max_seconds = 84535
+/
+&SYSTEM
+   ibrav = 0
+   nat = 24
+   ntyp = 4
+   ecutwfc = 90
+   ecutrho = 360
+   nbnd = 160
+   nspin = 2
+   input_dft = 'hse'
+   ecutfock = 180
+   nqx1 = 2
+   nqx2 = 2
+   nqx3 = 2
+   starting_magnetization(2) = 0.25
+   starting_magnetization(3) = -0.25
+   occupations = 'smearing'
+   smearing = 'gaussian'
+   degauss = 0.002
+/
+&ELECTRONS
+   conv_thr = 1.0d-7
+   adaptive_thr = .true.
+   conv_thr_init = 1.0d-5
+   mixing_beta = 0.3
+   electron_maxstep = 200
+/
+ATOMIC_SPECIES
+Cu   63.546  Cu.nc-sr-04_pbe_standard.upf
+Fe1  55.845  Fe.nc-sr-04_pbe_standard.upf
+Fe2  55.845  Fe.nc-sr-04_pbe_standard.upf
+S    32.06   S.nc-sr-04_pbe_standard.upf
+CELL_PARAMETERS angstrom
+  6.4600000000    0.0000000000    0.0000000000
+  0.0000000000   11.1000000000    0.0000000000
+  0.0000000000    0.0000000000    6.2200000000
+ATOMIC_POSITIONS crystal
+Cu    0.5943043072    0.2497970398    0.1249690831
+Cu    0.4056956928    0.7497970398    0.8750309169
+Cu    0.9056956928    0.2502029602    0.6249690831
+Cu    0.0943043072    0.7502029602    0.3750309169
+Fe1   0.4075424128    0.4114378140    0.6324652683
+Fe1   0.5881153990    0.5856564694    0.3675948660
+Fe1   0.0924575872    0.0885621860    0.1324652683
+Fe1   0.9118846010    0.9143435306    0.8675948660
+Fe2   0.9075424128    0.5885621860    0.8675347317
+Fe2   0.0881153991    0.4143435306    0.1324051340
+Fe2   0.5924575872    0.9114378140    0.3675347317
+Fe2   0.4118846010    0.0856564694    0.6324051340
+S     0.5807244439    0.2488728004    0.7622616000
+S     0.4192755561    0.7488728004    0.2377384000
+S     0.9192755561    0.2511271996    0.2622616000
+S     0.0807244439    0.7511271996    0.7377384000
+S     0.4203458969    0.4141343824    0.2573297879
+S     0.5757560000    0.5856755356    0.7388766350
+S     0.0796541031    0.0858656176    0.7573297879
+S     0.9242440000    0.9143244644    0.2388766350
+S     0.9203458969    0.5858656176    0.2426702121
+S     0.0757560000    0.4143244644    0.7611233650
+S     0.5796541031    0.9141343824    0.7426702121
+S     0.4242440000    0.0856755356    0.2611233650
+K_POINTS automatic
+2 2 2 1 1 1

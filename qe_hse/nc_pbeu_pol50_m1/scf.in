@@ -1,0 +1,69 @@
+! cubanite CuFe2S3, nc_pbeu_pol50_m1, experimental cell, relaxed Pcmn plus 0.5 of the polar distortion. Written by qe_hse/make_hse.py
+&CONTROL
+   calculation = 'scf'
+   prefix = 'cub_nc_pbeu_pol50_m1'
+   outdir = './tmp'
+   pseudo_dir = '../pseudo'
+   verbosity = 'high'
+   disk_io = 'low'
+   max_seconds = 84600
+/
+&SYSTEM
+   ibrav = 0
+   nat = 24
+   ntyp = 4
+   ecutwfc = 90
+   ecutrho = 360
+   nbnd = 160
+   nspin = 2
+   starting_magnetization(2) = 0.25
+   starting_magnetization(3) = -0.25
+   occupations = 'smearing'
+   smearing = 'gaussian'
+   degauss = 0.002
+/
+&ELECTRONS
+   conv_thr = 1.0d-9
+   mixing_beta = 0.3
+   electron_maxstep = 200
+/
+ATOMIC_SPECIES
+Cu   63.546  Cu.nc-sr-04_pbe_standard.upf
+Fe1  55.845  Fe.nc-sr-04_pbe_standard.upf
+Fe2  55.845  Fe.nc-sr-04_pbe_standard.upf
+S    32.06   S.nc-sr-04_pbe_standard.upf
+CELL_PARAMETERS angstrom
+  6.4600000000    0.0000000000    0.0000000000
+  0.0000000000   11.1000000000    0.0000000000
+  0.0000000000    0.0000000000    6.2200000000
+ATOMIC_POSITIONS crystal
+Cu    0.5943043072    0.2505939295    0.1249690831
+Cu    0.4056956928    0.7505939295    0.8750309169
+Cu    0.9056956928    0.2505939295    0.6249690831
+Cu    0.0943043072    0.7505939295    0.3750309169
+Fe1   0.4101951258    0.4132793753    0.6351959557
+Fe1   0.5907681121    0.5874980307    0.3703255534
+Fe1   0.0907681121    0.0874980307    0.1296744466
+Fe1   0.9101951258    0.9132793753    0.8648040443
+Fe2   0.9092318879    0.5874980307    0.8703255534
+Fe2   0.0898048742    0.4132793753    0.1351959557
+Fe2   0.5898048742    0.9132793753    0.3648040443
+Fe2   0.4092318879    0.0874980307    0.6296744466
+S     0.5807244439    0.2506511768    0.7622616000
+S     0.4192755561    0.7506511768    0.2377384000
+S     0.9192755561    0.2506511768    0.2622616000
+S     0.0807244439    0.7506511768    0.7377384000
+S     0.4197406968    0.4122922847    0.2650221820
+S     0.5751507998    0.5838334379    0.7465690291
+S     0.0751507998    0.0838334379    0.7534309709
+S     0.9197406968    0.9122922847    0.2349778180
+S     0.9248492002    0.5838334379    0.2465690291
+S     0.0802593032    0.4122922847    0.7650221820
+S     0.5802593032    0.9122922847    0.7349778180
+S     0.4248492002    0.0838334379    0.2534309709
+K_POINTS automatic
+2 2 2 1 1 1
+HUBBARD (ortho-atomic)
+U Fe1-3d 5.05
+U Fe2-3d 5.05
+U Cu-3d 7.05

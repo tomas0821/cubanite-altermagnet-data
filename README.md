@@ -32,7 +32,7 @@ The pseudopotential files are not included. `PSEUDOPOTENTIALS.md` gives their na
 | `qe_checks/p_*`, `v_*` | Pressure at the measured cell; relaxed *Pcmn* cell with U = 4.5 eV on Fe and without U | Secs. VI, S4 |
 | `qe_relax_split` | Relaxed structures and their bands: `pcmn_fix`, `pna21_fix`, `p212121_fix` (measured cell), `pcmn`, `pna21` (relaxed cell) | Figs. 2, 3, 4, Tables II, S1, S4 |
 | `qe_phonons` | Γ-point phonons from finite displacements for the three structures at the measured cell | Table II, Sec. S5 |
-| `qe_hse` | HSE06 and matching PBE+U runs on shifted meshes: `m1` = 2×2×2, `m2` = 4×2×4; no structure name = measured *Pcmn* | Tables I, S5 |
+| `qe_hse` | HSE06 and matching PBE+U runs on shifted meshes: `m1` = 2×2×2, `m2` = 4×2×4, `peak` = 2×2×2 through (0.35, 0.35, 0); no structure name = measured *Pcmn*; `pcmnfix`, `pna21`, `p212121` = atoms relaxed; `pol25`, `pol50` (`ort25`, `ort50`) = relaxed *Pcmn* plus 25 % or 50 % of the distortion toward *Pna*2₁ (*P*2₁2₁2₁) | Tables I, S5 |
 | `qe_soc` | Spin-orbit coupling (LDA+U), spins along `_a`, `_b`, `_c`: `lda_exp` and `lda_k646` (measured *Pcmn*, 4×2×4 and 6×4×6), `lda_u45` (U = 4.5 eV on Fe), `lda_pna21`; `lda_bands_a` bands and spin of each state | Fig. 5, Table III |
 | `qe_hp` | Hubbard U from linear response (`q1` = 1×1×1, `q2` = 2×1×2 q-points) | Table S2 |
 | `analysis` | Symmetry of the splitting on a band path (`pathcheck.py`), of the net moment (`soc_symmetry.py`), refit of the neutron data (`neutron1974.py`), test of an exchange model (`exchange_fit.py`); the `.txt` files are their outputs | Secs. III, VI, VII, Table S6 |
