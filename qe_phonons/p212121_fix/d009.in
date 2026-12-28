@@ -1,0 +1,71 @@
+! cubanite CuFe2S3, p212121_fix, scf, Fe 6 and Cu 8 eV (J 0.95). Gamma phonons, written by qe_phonons/make_phonons.py.
+&CONTROL
+   calculation = 'scf'
+   prefix = 'cub_p212121_fix'
+   outdir = './tmp'
+   pseudo_dir = '../pseudo'
+   verbosity = 'high'
+   disk_io = 'low'
+   max_seconds = 80000
+   tprnfor = .true.
+/
+&SYSTEM
+   ibrav = 0
+   nat = 24
+   ntyp = 4
+   ecutwfc = 90
+   ecutrho = 1080
+   nbnd = 134
+   nspin = 2
+   starting_magnetization(2) = 0.25
+   starting_magnetization(3) = -0.25
+   occupations = 'smearing'
+   smearing = 'gaussian'
+   degauss = 0.002
+/
+&ELECTRONS
+   conv_thr = 1.0d-10
+   mixing_beta = 0.3
+   startingpot = 'file'
+   electron_maxstep = 200
+/
+ATOMIC_SPECIES
+Cu   63.546  Cu.paw.z_11.ld1.psl.v1.0.0-low.upf
+Fe1  55.845  Fe.pbe-spn-kjpaw_psl.0.2.1.UPF
+Fe2  55.845  Fe.pbe-spn-kjpaw_psl.0.2.1.UPF
+S    32.06   s_pbe_v1.4.uspp.F.UPF
+CELL_PARAMETERS angstrom
+  6.4600000000    0.0000000000    0.0000000000
+  0.0000000000   11.1000000000    0.0000000000
+  0.0000000000    0.0000000000    6.2200000000
+ATOMIC_POSITIONS crystal
+Cu    0.5904771720    0.2491881591    0.1241280695
+Cu    0.4095228280    0.7491881591    0.8758719305
+Cu    0.9095228280    0.2508118409    0.6241280695
+Cu    0.0904771720    0.7508118409    0.3758719304
+Fe1   0.3976228207    0.4058326943    0.6350524482
+Fe1   0.5850084265    0.5838957903    0.3651880888
+Fe1   0.1023771793    0.0955186571    0.1350524483
+Fe1   0.9149915735    0.9161042097    0.8651880888
+Fe2   0.8976228206    0.5955186570    0.8649475518
+Fe2   0.0850084266    0.4161042097    0.1348119112
+Fe2   0.6023771794    0.9044813430    0.3649475517
+Fe2   0.4149915734    0.0838957904    0.6348119112
+S     0.5846386264    0.2454912015    0.7615815347
+S     0.4153613736    0.7454912015    0.2384184654
+S     0.9153613736    0.2545087985    0.2615815347
+S     0.0846386265    0.7545087985    0.7384184653
+S     0.4167388310    0.4150680711    0.2530116317
+S     0.5676687566    0.5841716009    0.7318140601
+S     0.0832611690    0.0849319289    0.7530116317
+S     0.9323312434    0.9158283991    0.2318140601
+S     0.9167388309    0.5849319290    0.2469883683
+S     0.0676687566    0.4158283991    0.7681859399
+S     0.5832611691    0.9150680710    0.7469883683
+S     0.4323312434    0.0841716009    0.2681859399
+K_POINTS automatic
+4 2 4 0 0 0
+HUBBARD (ortho-atomic)
+U Fe1-3d 5.05
+U Fe2-3d 5.05
+U Cu-3d 7.05

@@ -1,0 +1,7 @@
+numpy
+scipy
+matplotlib
+Pillow
+spglib>=2.7
+phonopy==4.4.0
+# ovito==3.17.0   only to render the structure images again

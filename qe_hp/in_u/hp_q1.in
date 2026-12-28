@@ -1,0 +1,13 @@
+&INPUTHP
+   prefix = 'cub_in_u'
+   outdir = './tmp'
+   nq1 = 1
+   nq2 = 1
+   nq3 = 1
+   conv_thr_chi = 1.0d-6
+   iverbosity = 2
+   max_seconds = 78000
+   find_atpert = 3
+   skip_type(3) = .true.
+   equiv_type(3) = 2
+/

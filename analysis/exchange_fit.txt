@@ -1,0 +1,14 @@
+counts per cell
+        [2.8, 3.62, 3.77, 4.02, 5.04, 5.22, 5.33, 5.91, 5.95, 6.11, 6.22]
+o_A    [4, -4, -8, -8, 4, 8, -8, -8, 4, -8, 8] 0.0
+o_C    [4, 4, -8, -8, 4, -8, -8, 8, 4, -8, 8] 123.38
+o_AFD  [-4, 0, 0, 0, -4, 0, 0, 0, -4, 0, 8] 247.78
+o_D    [-4, -4, -8, 8, -4, 8, -8, 8, -4, 8, 8] 317.53
+o_B    [4, -4, 8, 8, 4, -8, 8, -8, 4, 8, 8] 402.06
+o_FM   [4, 4, 8, 8, 4, 8, 8, 8, 4, 8, 8] 285.7
+
+five orders without FM, rank 5 of 5: {2.8: -7.5, 3.62: -61.7, 3.77: -17.4, 4.02: -83.1}
+   predicts FM at 525 meV per formula unit; calculated 286
+   mean-field T_N, unit classical spins: 987 K
+all six, rank 5 {2.8: 22.5, 3.62: -1.8, 3.77: -17.4, 4.02: -53.2} misfit meV/f.u. {'o_A': np.float64(60.0), 'o_C': np.float64(-60.0), 'o_AFD': np.float64(-0.0), 'o_D': np.float64(0.0), 'o_B': np.float64(-60.0), 'o_FM': np.float64(60.0)}
+five orders without o_B, rank 5: {2.8: 52.5, 3.62: -61.7, 3.77: 12.6, 4.02: -53.2} predicts it at 162, calculated 402

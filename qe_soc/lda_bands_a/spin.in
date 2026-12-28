@@ -1,0 +1,9 @@
+&BANDS
+   prefix = 'cub_lda_bands_a'
+   outdir = './tmp'
+   filband = 'spin.dat'
+   lsym = .false.
+   lsigma(1) = .true.
+   lsigma(2) = .true.
+   lsigma(3) = .true.
+/

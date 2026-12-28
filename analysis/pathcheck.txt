@@ -1,0 +1,39 @@
+Pcmn operations joining opposite spins: [[1, -1, -1], [-1, 1, 1], [-1, 1, -1], [1, -1, 1]]
+Pna2_1 (polar along b) operations joining opposite spins: [[-1, 1, 1], [-1, 1, -1]]
+P2_1 2_1 2_1 operations joining opposite spins: [[1, -1, -1], [-1, 1, -1]]
+
+2022, Fig. 6a (10.1103/physrevb.105.024406), Pcmn:
+  G-X: degenerate by symmetry
+  X-S: degenerate by symmetry
+  S-Y: degenerate by symmetry
+  Y-G: degenerate by symmetry
+  G-Z: degenerate by symmetry
+  Z-U: degenerate by symmetry
+  U-R: degenerate by symmetry
+  R-T: degenerate by symmetry
+  T-X: MAY SPLIT
+  X-Y: MAY SPLIT
+  Y-S: degenerate by symmetry
+  S-R: degenerate by symmetry
+
+2026, Fig. 4 (10.1016/j.physb.2026.418817), z along 11.10, x along 6.46, Pna2_1 (polar along b):
+  G-X: degenerate by symmetry
+  X-S: degenerate by symmetry
+  S-Y: degenerate by symmetry
+  Y-G: degenerate by symmetry
+  G-Z: degenerate by symmetry
+  Z-U: degenerate by symmetry
+  U-R: degenerate by symmetry
+  R-T: degenerate by symmetry
+  T-Z: degenerate by symmetry
+
+2026, Fig. 4 (10.1016/j.physb.2026.418817), z along 11.10, x along 6.22, Pna2_1 (polar along b):
+  G-X: degenerate by symmetry
+  X-S: degenerate by symmetry
+  S-Y: degenerate by symmetry
+  Y-G: degenerate by symmetry
+  G-Z: degenerate by symmetry
+  Z-U: degenerate by symmetry
+  U-R: degenerate by symmetry
+  R-T: degenerate by symmetry
+  T-Z: degenerate by symmetry

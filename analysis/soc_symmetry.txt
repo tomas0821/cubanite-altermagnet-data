@@ -1,0 +1,24 @@
+
+== Pcmn
+  spins along a: net moment and Hall/Kerr vector allowed along b only;  magnetic group 62.448 Pn'ma'  [Pnma (a,b,c) = our (c,b,a)]
+      with time reversal (primed): mirror/glide normal to c, mirror/glide normal to a, 2_1 along c, 2_1 along a
+  spins along b: net moment and Hall/Kerr vector allowed along a only;  magnetic group 62.446 Pn'm'a  [Pnma (a,b,c) = our (c,b,a)]
+      with time reversal (primed): mirror/glide normal to c, mirror/glide normal to b, 2_1 along c, 2_1 along b
+  spins along c: net moment and Hall/Kerr vector FORBIDDEN;  magnetic group 62.441 Pnma  [Pnma (a,b,c) = our (c,b,a)]
+      with time reversal (primed): none
+
+== Pna2_1
+  spins along a: net moment and Hall/Kerr vector allowed along b only;  magnetic group 33.148 Pn'a'2_1  [Pna2_1 (a,b,c) = our (c,a,b)]
+      with time reversal (primed): mirror/glide normal to c, mirror/glide normal to a
+  spins along b: net moment and Hall/Kerr vector allowed along a only;  magnetic group 33.146 Pn'a2_1'  [Pna2_1 (a,b,c) = our (c,a,b)]
+      with time reversal (primed): mirror/glide normal to c, 2_1 along b
+  spins along c: net moment and Hall/Kerr vector FORBIDDEN;  magnetic group 33.144 Pna2_1  [Pna2_1 (a,b,c) = our (c,a,b)]
+      with time reversal (primed): none
+
+== P2_1 2_1 2_1
+  spins along a: net moment and Hall/Kerr vector allowed along b only;  magnetic group 19.27 P2_1'2_1'2_1  [P2_12_12_1, unprimed axis named below]
+      with time reversal (primed): 2_1 along c, 2_1 along a
+  spins along b: net moment and Hall/Kerr vector allowed along a only;  magnetic group 19.27 P2_1'2_1'2_1  [P2_12_12_1, unprimed axis named below]
+      with time reversal (primed): 2_1 along c, 2_1 along b
+  spins along c: net moment and Hall/Kerr vector FORBIDDEN;  magnetic group 19.25 P2_12_12_1  [P2_12_12_1, unprimed axis named below]
+      with time reversal (primed): none

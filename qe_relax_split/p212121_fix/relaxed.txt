@@ -1,0 +1,6 @@
+p212121_fix relaxed: a 6.4600  b 11.1000  c 6.2200 A, volume 446.01 A3 (experiment 6.4600 11.1000 6.2200, 446.01)
+energy -3774.730845 Ry, last pressure - kbar, net moment -0.0, absolute 31.61 muB, Fe moments in the spheres 3.37 to 3.52 muB
+shift needed to restore p212121_fix: 0.0000 A; largest distance from Pcmn: 0.0855 A
+shortest parallel Fe-Fe 2.872 A; shortest antiparallel Fe-Fe 3.560 A
+mean Fe-S of the Fe1 atoms: 2.327  2.267  2.327  2.267 A   (two values = the two Fe of a pair differ)
+all checks passed
