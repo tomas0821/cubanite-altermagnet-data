@@ -3,6 +3,9 @@
 Tomas Rojas (Universidad de Costa Rica; ORCID 0000-0001-5745-4255; corresponding author) and
 Ruhi Thorat (Ohio University; ORCID 0009-0004-1597-004X).
 
+Archived on Zenodo: version 1.0, https://doi.org/10.5281/zenodo.25736994 (all versions: https://doi.org/10.5281/zenodo.25736993).
+Please cite this DOI when using the data.
+
 This repository contains the input and output files of the calculations reported in the article and its Supplemental
 Material, the crystal structures, and the scripts that produce the tables and figures from these files. The article is in
 preparation; its reference will be added here.
