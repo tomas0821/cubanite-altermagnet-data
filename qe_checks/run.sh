@@ -3,7 +3,7 @@
 log() { echo "$(date '+%F %T') $*"; }
 good() { grep -qs "JOB DONE" "$1" && ! grep -qs "convergence NOT achieved" "$1"; }
 one() ( # one set, in its own subshell
-  n=$1; V=cub_$n.save; cd "$n" || exit 1; NK=8; case $n in p_*|v_*) NK=4;; esac
+  n=$1; V=cub_$n.save; cd "$n" || exit 1; NK=8; case $n in p_*|v_*|x_*) NK=4;; esac
   if [ "$SCRATCH" = yes ]; then S=/tmp/cub_${SLURM_JOB_ID}_$n; mkdir -p "$S" && rm -rf tmp && ln -s "$S" tmp || exit 1; trap 'rm -rf "$S" tmp' EXIT; else mkdir -p tmp; fi
   if [ -f relax.in ]; then
     good relax.out && { log "$n relax: already done"; exit 0; }

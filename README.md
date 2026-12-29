@@ -30,6 +30,7 @@ The pseudopotential files are not included. `PSEUDOPOTENTIALS.md` gives their na
 | `qe_checks/u_*` | Other values of U; `u_fe3cu8` means U = 3 eV on Fe and 8 eV on Cu, `u_none` no U | Tables I, S1 |
 | `qe_checks/o_*` | Six collinear magnetic orders: `o_A` (observed), `o_B`, `o_C`, `o_AFD` (AF dimers), `o_FM` (parallel), `o_D` | Table S3 |
 | `qe_checks/p_*`, `v_*` | Pressure at the measured cell; relaxed *Pcmn* cell with U = 4.5 eV on Fe and without U | Secs. VI, S4 |
+| `qe_checks/x_*` | *Pcmn* and *Pna*2₁ with the atoms relaxed at the measured cell, with U = 4.5 eV on Fe (`x_fe45cu8_*`) and without U (`x_u0_*`) | Secs. VI, S4 |
 | `qe_relax_split` | Relaxed structures and their bands: `pcmn_fix`, `pna21_fix`, `p212121_fix` (measured cell), `pcmn`, `pna21` (relaxed cell) | Figs. 2, 3, 4, Tables II, S1, S4 |
 | `qe_phonons` | Γ-point phonons from finite displacements for the three structures at the measured cell | Table II, Sec. S5 |
 | `qe_hse` | HSE06 and matching PBE+U runs on shifted meshes: `m1` = 2×2×2, `m2` = 4×2×4, `peak` = 2×2×2 through (0.35, 0.35, 0); no structure name = measured *Pcmn*; `pcmnfix`, `pna21`, `p212121` = atoms relaxed; `pol25`, `pol50` (`ort25`, `ort50`) = relaxed *Pcmn* plus 25 % or 50 % of the distortion toward *Pna*2₁ (*P*2₁2₁2₁) | Tables I, S5 |
@@ -55,6 +56,7 @@ python qe_split_test/analyse.py fe6cu8 fe45cu8                      # splitting 
 python qe_relax_split/analyse_relaxed.py pcmn_fix pna21_fix p212121_fix pcmn pna21
 python qe_checks/collect.py                                         # convergence, orders, pressures
 python qe_checks/scan_u.py                                          # Table I, dependence on U
+python qe_checks/collect_distortion.py                              # distortion toward Pna2_1 at three values of U
 python qe_hse/collect_hse.py                                        # Table S5
 python qe_soc/collect_soc.py                                        # Table III
 python qe_soc/analyse_soc_bands.py                                  # splitting with spin-orbit coupling

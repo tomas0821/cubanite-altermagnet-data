@@ -6,9 +6,10 @@ c_*  convergence of the splitting: scf + bands on the path of ../qe_split_test. 
 o_*  other magnetic orders of 10.1103/physrevb.105.024406, Fig. 5: scf energy only. Reference: o_A. Compare energies only between runs of the same cluster.
      o_FM (all Fe parallel) and o_D (neighbours up to 4.1 A antiparallel, except those at 4.02 A) are not in that paper: with A, C and AFD they fix the four nearest exchange constants (../analysis/exchange_from_orders.py).
 u_*  splitting against U: scf + bands with the settings of ../qe_split_test (the reference points are its fe45cu8 and fe6cu8). u_fe3cu0 = U 3 eV on Fe, none on Cu.
+x_*  Pcmn and Pna2_1 at the experimental cell, atoms relaxed with other U (x_u0_*: no U). Start: the atoms relaxed with U = 6/8 (pcmn_fix, pna21_fix), so Pna2_1 starts from the full distortion.
 v_*  free-cell relaxation of Pcmn with other U, settings of ../qe_relax_split/pcmn. Run only if the pressures do not settle the question.
 """
-import pathlib, re, sys
+import json, pathlib, re, sys
 sys.dont_write_bytecode = True
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent/"qe_relax_split"))
 from crystal import *
@@ -21,7 +22,7 @@ def hubbard(t, fe, cu, proj="ortho-atomic"):          # U_eff = U - 0.95 eV; Non
     return head + ("\n".join([f"HUBBARD ({proj})"] + u) + "\n" if u else "")
 def base(name, calc, atoms=None, k=(6, 4, 6), nbnd=None, note=""):
     t = pw_input(name, calc, EXP_CELL, atoms or build(), k, note, nbnd); t = re.sub(r"^! .*", f"! cubanite CuFe2S3, {name}, {calc}. {note} Written by qe_checks/make_checks.py", t, count=1)
-    return t if calc in ("bands", "vc-relax") else sub(t, ("   tprnfor = .true.\n", ""), ("   tstress = .true.\n", ""))
+    return t if calc in ("bands", "vc-relax", "relax") else sub(t, ("   tprnfor = .true.\n", ""), ("   tstress = .true.\n", ""))
 
 def spins(kind):
     """Fe labels for the orders of Fig. 5 (drawn with our c axis vertical and b horizontal). Pair centres (a, b): 1 (.5,.5)  2 (0,0)  3 (0,.5)  4 (.5,0); order A = 1,2 up and 3,4 down."""
@@ -67,6 +68,11 @@ for n, fe, cu in (("v_u0", None, None), ("v_fe45cu8", 3.55, 7.05)): SETS[n] = {"
 
 for n, fe, cu in (("u_none", None, None), ("u_fe3cu0", 2.05, None), ("u_fe45cu0", 3.55, None), ("u_fe6cu0", 5.05, None), ("u_fe3cu8", 2.05, 7.05)):
     SETS[n] = {c: hubbard(base(n, c, note="Splitting against U."), fe, cu) for c in ("scf", "bands")}
+
+for u, fe, cu in (("fe45cu8", 3.55, 7.05), ("u0", None, None)):
+    for s in ("pcmn", "pna21"):
+        r = json.loads((HERE.parent/"qe_relax_split"/f"{s}_fix"/"relaxed.json").read_text()); assert max(abs(p - q) for p, q in zip(r["cell"], EXP_CELL)) < 1e-6
+        SETS[f"x_{u}_{s}"] = {"relax": hubbard(base(f"x_{u}_{s}", "relax", [(l, x) for l, x in r["atoms"]], k=(4, 2, 4), note=f"Start: atoms of {s}_fix (U = 6/8)."), fe, cu)}
 
 if __name__ == "__main__":
     assert spins("A") == build(), "order A must reproduce the order used so far"
