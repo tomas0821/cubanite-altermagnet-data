@@ -10,6 +10,8 @@ nc_pbeu_X_m1, nc_hse_X_m1   the same two runs with the atoms relaxed with PBE+U 
 nc_pbeu_polNN_m1, nc_hse_polNN_m1   relaxed Pcmn plus NN % of the polar distortion: only the part of (relaxed Pna2_1 - relaxed Pcmn) that breaks the inversion of Pcmn, so the energy is even in the amplitude
 nc_pbeu_ortNN_m1, nc_hse_ortNN_m1   the same toward relaxed P2_1 2_1 2_1
 nc_pbeu_peak, nc_hse_peak   measured Pcmn on a 2x2x2 mesh that contains (0.35, 0.35, 0), where PBE+U has its largest splitting (190 meV, line G-S). Written as a list, because QE only shifts a mesh by half a step
+nc_pbeu_cu0_peak   as nc_pbeu_peak, with U on Fe only (6 eV): does U on Cu cause the difference from HSE06 in the highest valence band (finding F022)
+nc_pbeu120_m1, nc_pbeu120_X_m1   as nc_pbeu_m1 and nc_pbeu_X_m1 (X = pcmnfix, pna21) with cutoffs of 120/480 instead of 90/360 Ry: convergence of the norm-conserving set (finding F032)
 Norm-conserving because QE cannot reduce the exchange cutoff (ecutfock) with ultrasoft or PAW pseudopotentials (INPUT_PW 7.5).
 """
 import json, pathlib, re, sys
@@ -42,13 +44,16 @@ def text(name, nc, func, mesh, rel=None):
     if nc:
         sub("ecutrho = 1080", "ecutrho = 360")
         for a, e in PSP.items(): sub(a, e + ".nc-sr-04_pbe_standard.upf")
-    if func != "pbeu": t = t[:t.index("HUBBARD")]
+    if func == "pbeu120": sub("ecutwfc = 90\n", "ecutwfc = 120\n"); sub("ecutrho = 360\n", "ecutrho = 480\n")
+    if func == "pbeu_cu0": sub("U Cu-3d 7.05\n", "")
+    elif not func.startswith("pbeu"): t = t[:t.index("HUBBARD")]
     if func == "hse":
         sub("   nspin = 2\n", "   nspin = 2\n   input_dft = 'hse'\n   ecutfock = 180\n   nqx1 = 2\n   nqx2 = 2\n   nqx3 = 2\n")
         sub("   conv_thr = 1.0d-9\n", "   conv_thr = 1.0d-7\n   adaptive_thr = .true.\n   conv_thr_init = 1.0d-5\n")
     return t
-SETS = {"paw_pbeu_m1": (False, "pbeu", "m1"), "nc_pbeu_m1": (True, "pbeu", "m1"), "nc_pbe_m1": (True, "pbe", "m1"), "nc_hse_m1": (True, "hse", "m1"), "nc_pbeu_m2": (True, "pbeu", "m2"), "nc_hse_m2": (True, "hse", "m2"), "nc_pbeu_peak": (True, "pbeu", "peak"), "nc_hse_peak": (True, "hse", "peak"),
+SETS = {"paw_pbeu_m1": (False, "pbeu", "m1"), "nc_pbeu_m1": (True, "pbeu", "m1"), "nc_pbe_m1": (True, "pbe", "m1"), "nc_hse_m1": (True, "hse", "m1"), "nc_pbeu_m2": (True, "pbeu", "m2"), "nc_hse_m2": (True, "hse", "m2"), "nc_pbeu_peak": (True, "pbeu", "peak"), "nc_hse_peak": (True, "hse", "peak"), "nc_pbeu_cu0_peak": (True, "pbeu_cu0", "peak"),
         **{f"nc_{f}_{k}_m1": (True, f, "m1", k) for k in RELAXED for f in ("pbeu", "hse")}}
+SETS["nc_pbeu120_m1"] = (True, "pbeu120", "m1"); SETS.update({f"nc_pbeu120_{k}_m1": (True, "pbeu120", "m1", k) for k in ("pcmnfix", "pna21")})
 if __name__ == "__main__":
     for n, a in SETS.items():
         d = HERE/n; d.mkdir(exist_ok=True)

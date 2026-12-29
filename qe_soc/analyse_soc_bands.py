@@ -25,6 +25,7 @@ if __name__ == "__main__":
     E, S, U, D = load(); h = NE//2; v, c = E[:, NE-1].max(), E[:, NE].min(); v0, c0 = max(U[:, h-1].max(), D[:, h-1].max()), min(U[:, h].min(), D[:, h].min())
     print(f"gap: {c - v:.3f} eV with the coupling, {c0 - v0:.3f} without")
     for lam in (1.0, 4.0):
+        Q = []
         print(f"\nallowed lines, spin weight {lam:g}: largest splitting without the coupling, and of the same pair with it (meV)")
         for i, (a, b, kind) in enumerate(SEGMENTS):
             if kind != "test": continue
@@ -32,7 +33,11 @@ if __name__ == "__main__":
             for k in range(i*NP, (i + 1)*NP):
                 qu, qd = match(U[k] - v0, D[k] - v0, E[k] - v, S[k, :, 0], lam); mid = (U[k, :NB] + D[k, :NB])/2
                 P += [(abs(U[k, m] - D[k, m])*1000, abs(E[k, qu[m]] - E[k, qd[m]])*1000, S[k, qu[m], 0], S[k, qd[m], 0], (k % NP)/NSEG, m + 1) for m in np.where((mid > v0 - WINDOW) & (mid < c0 + WINDOW))[0]]
-            p = max(P); print(f"  {a}-{b}: {p[0]:6.1f} -> {p[1]:6.1f}   spin along a {p[2]:+.2f} and {p[3]:+.2f}, at {p[4]:.2f} of the way, band {p[5]}")
+            Q += P; p = max(P); print(f"  {a}-{b}: {p[0]:6.1f} -> {p[1]:6.1f}   spin along a {p[2]:+.2f} and {p[3]:+.2f}, at {p[4]:.2f} of the way, band {p[5]}")
+        d = np.array([abs(p[1] - p[0]) for p in Q if p[0] > 50])      # the statistics of Sec. S7
+        print(f"  all pairs split by more than 50 meV without the coupling: {len(d)} pairs, change: median {np.median(d):.1f} meV, above 10 meV for {100*np.mean(d > 10):.0f}%, largest {d.max():.1f} meV")
+        d = np.array([abs(p[1] - p[0]) for p in Q if p[0] > 50 and abs(p[2]) > .6 and abs(p[3]) > .6])
+        print(f"  of these, |spin along a| above 0.6 for both: {len(d)} pairs, change: median {np.median(d):.1f} meV, above 10 meV for {100*np.mean(d > 10):.0f}%, largest {d.max():.1f} meV")
     print("\nall lines: spin of the states in the window (end points left out), and the energy between neighbouring levels 2n-1 and 2n")
     for i, (a, b, kind) in enumerate(SEGMENTS):
         s = slice(i*NP + 1, (i + 1)*NP - 1); w = (E[s] > v - WINDOW) & (E[s] < c + WINDOW); X = abs(S[s][w]); d = (E[s][:, 1::2] - E[s][:, 0::2])*1000; mid = (E[s][:, 1::2] + E[s][:, 0::2])/2; ww = (mid > v - WINDOW) & (mid < c + WINDOW)

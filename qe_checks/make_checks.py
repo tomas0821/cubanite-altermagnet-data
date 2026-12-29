@@ -6,7 +6,7 @@ c_*  convergence of the splitting: scf + bands on the path of ../qe_split_test. 
 o_*  other magnetic orders of 10.1103/physrevb.105.024406, Fig. 5: scf energy only. Reference: o_A. Compare energies only between runs of the same cluster.
      o_FM (all Fe parallel) and o_D (neighbours up to 4.1 A antiparallel, except those at 4.02 A) are not in that paper: with A, C and AFD they fix the four nearest exchange constants (../analysis/exchange_from_orders.py).
 u_*  splitting against U: scf + bands with the settings of ../qe_split_test (the reference points are its fe45cu8 and fe6cu8). u_fe3cu0 = U 3 eV on Fe, none on Cu.
-x_*  Pcmn and Pna2_1 at the experimental cell, atoms relaxed with other U (x_u0_*: no U). Start: the atoms relaxed with U = 6/8 (pcmn_fix, pna21_fix), so Pna2_1 starts from the full distortion.
+x_*  Pcmn and Pna2_1 at the experimental cell, atoms relaxed with other U (x_u0_*: no U; x_fe6cu0_*: U 6 eV on Fe only). Start: the atoms relaxed with U = 6/8 (pcmn_fix, pna21_fix), so Pna2_1 starts from the full distortion.
 v_*  free-cell relaxation of Pcmn with other U, settings of ../qe_relax_split/pcmn. Run only if the pressures do not settle the question.
 """
 import json, pathlib, re, sys
@@ -69,7 +69,7 @@ for n, fe, cu in (("v_u0", None, None), ("v_fe45cu8", 3.55, 7.05)): SETS[n] = {"
 for n, fe, cu in (("u_none", None, None), ("u_fe3cu0", 2.05, None), ("u_fe45cu0", 3.55, None), ("u_fe6cu0", 5.05, None), ("u_fe3cu8", 2.05, 7.05)):
     SETS[n] = {c: hubbard(base(n, c, note="Splitting against U."), fe, cu) for c in ("scf", "bands")}
 
-for u, fe, cu in (("fe45cu8", 3.55, 7.05), ("u0", None, None)):
+for u, fe, cu in (("fe45cu8", 3.55, 7.05), ("u0", None, None), ("fe6cu0", 5.05, None)):
     for s in ("pcmn", "pna21"):
         r = json.loads((HERE.parent/"qe_relax_split"/f"{s}_fix"/"relaxed.json").read_text()); assert max(abs(p - q) for p, q in zip(r["cell"], EXP_CELL)) < 1e-6
         SETS[f"x_{u}_{s}"] = {"relax": hubbard(base(f"x_{u}_{s}", "relax", [(l, x) for l, x in r["atoms"]], k=(4, 2, 4), note=f"Start: atoms of {s}_fix (U = 6/8)."), fe, cu)}

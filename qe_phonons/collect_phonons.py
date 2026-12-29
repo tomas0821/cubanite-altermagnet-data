@@ -26,6 +26,11 @@ def irreps(cell, atoms, v):
             y = act(g, x[i]); j = min((k for k in range(len(atoms)) if sp[k] == sp[i]), key=lambda k: sum((fold(a - b)*c_)**2 for a, b, c_ in zip(y, x[k], cell))); c += np.dot(e[j], np.array(g[0])*e[i])
         r.append(c)
     return r
+def own(cell, atoms):
+    """which of the Pcmn operations (without the identity) the structure itself keeps"""
+    from crystal import PCMN, act, fold
+    x = [a for _, a in atoms]; sp = [l[:2] if l.startswith("Fe") else l for l, _ in atoms]
+    return [all(min(sum((fold(a - b)*c)**2 for a, b, c in zip(act(g, x[i]), x[k], cell)) for k in range(len(x)) if sp[k] == sp[i]) < 1e-4 for i in range(len(x))) for g in PCMN[1:]]
 def report(name, F=None):
     d = HERE/name; cell, atoms = load(name); disp = json.loads((d/"disp.json").read_text()); F = F or [forces(d/(a["file"] + ".out")) if (d/(a["file"] + ".out")).exists() else None for a in disp]
     miss = [a["file"] for a, f in zip(disp, F) if f is None]; print("\n== %s: %d of %d displacements finished" % (name, len(disp) - len(miss), len(disp)))
@@ -39,6 +44,8 @@ def report(name, F=None):
     optical = [i for i in range(len(w)) if np.sum(abs(trans @ v[:, i])**2) < .5]; imag = [i for i in optical if w[i] < -5]
     for i in (imag or optical[:1]):
         c = irreps(cell, atoms, v[:, i]); print("  %s mode %7.1f cm-1: %s inversion %+.2f, polar axis b %s" % ("IMAGINARY" if w[i] < -5 else "softest optical", w[i], "", c[0], "kept (Pna2_1 type)" if all(abs(a - b) < .3 for a, b in zip([1 if g[0][1] == 1 else -1 for g in __import__("crystal").PCMN[1:]], c)) else "characters " + " ".join("%+.1f" % a for a in c)))
+    keep = own(cell, atoms); sym = [w[i] for i in optical if all(c > .9 for c, k in zip(irreps(cell, atoms, v[:, i]), keep) if k)]      # Sec. S5
+    print("  fully symmetric modes (%d; %d operations kept besides the identity): " % (len(sym), sum(keep)) + " ".join("%.1f" % x for x in sym if x < 100) + " ... cm-1")
     print("  VERDICT: " + ("NOT a minimum at Gamma: %d imaginary mode(s)" % len(imag) if imag else "a true minimum at Gamma (experimental cell held fixed)")); return w
 
 def selftest():

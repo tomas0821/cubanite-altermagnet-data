@@ -1,0 +1,11 @@
+! Cubanite, measured Pcmn: projections of the saved run ../cubanite_hse/nc_hse_peak (no new ground state)
+&PROJWFC
+   prefix = 'cub_nc_hse_peak'
+   outdir = '../cubanite_hse/nc_hse_peak/tmp'
+   lsym = .false.
+   filproj = 'hse'
+   filpdos = 'hse'
+   ngauss = 0
+   degauss = 0.01
+   DeltaE = 0.02
+/

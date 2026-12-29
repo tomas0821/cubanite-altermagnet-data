@@ -54,6 +54,34 @@ U on Fe / Cu 4.5 / 8 eV: Pna2_1 - Pcmn = +0.07; largest distance between the two
     step 20     +0.10 above relaxed Pcmn, 0.0074 from Pcmn
     step 21     +0.07 above relaxed Pcmn, 0.0074 from Pcmn
 
+U on Fe / Cu 6 / 0 eV: Pna2_1 - Pcmn = -21.00; largest distance between the two relaxed structures 0.0456
+  Pcmn    from Pcmn 0.0000 | Fe-Fe in the pair 2.831, Fe moments differ by 0.00, mean Fe-S by 0.000 | Fe 3.43 to 3.43, order kept, net -0.00 | force 3.9e-04
+  Pna2_1  from Pcmn 0.0919 | Fe-Fe in the pair 2.921, Fe moments differ by 0.13, mean Fe-S by 0.057 | Fe 3.36 to 3.48, order kept, net 0.00 | force 3.5e-04
+    step  0     +5.52 above relaxed Pcmn, 0.0871 from Pcmn
+    step  1     -4.26 above relaxed Pcmn, 0.0867 from Pcmn
+    step  2    -12.18 above relaxed Pcmn, 0.0861 from Pcmn
+    step  3    -18.36 above relaxed Pcmn, 0.0851 from Pcmn
+    step  4    -19.07 above relaxed Pcmn, 0.0845 from Pcmn
+    step  5    -19.25 above relaxed Pcmn, 0.0844 from Pcmn
+    step  6    -19.41 above relaxed Pcmn, 0.0842 from Pcmn
+    step  7    -19.61 above relaxed Pcmn, 0.0841 from Pcmn
+    step  8    -19.80 above relaxed Pcmn, 0.0839 from Pcmn
+    step  9    -19.95 above relaxed Pcmn, 0.0839 from Pcmn
+    step 10    -20.07 above relaxed Pcmn, 0.0840 from Pcmn
+    step 11    -20.23 above relaxed Pcmn, 0.0844 from Pcmn
+    step 12    -20.44 above relaxed Pcmn, 0.0852 from Pcmn
+    step 13    -20.56 above relaxed Pcmn, 0.0861 from Pcmn
+    step 14    -20.63 above relaxed Pcmn, 0.0868 from Pcmn
+    step 15    -20.68 above relaxed Pcmn, 0.0873 from Pcmn
+    step 16    -20.71 above relaxed Pcmn, 0.0876 from Pcmn
+    step 17    -20.74 above relaxed Pcmn, 0.0878 from Pcmn
+    step 18    -20.76 above relaxed Pcmn, 0.0881 from Pcmn
+    step 19    -20.80 above relaxed Pcmn, 0.0886 from Pcmn
+    step 20    -20.86 above relaxed Pcmn, 0.0894 from Pcmn
+    step 21    -20.93 above relaxed Pcmn, 0.0907 from Pcmn
+    step 22    -20.97 above relaxed Pcmn, 0.0915 from Pcmn
+    step 23    -21.00 above relaxed Pcmn, 0.0919 from Pcmn
+
 U on Fe / Cu 6 / 8 eV: Pna2_1 - Pcmn = -17.35; largest distance between the two relaxed structures 0.0398
   Pcmn    from Pcmn 0.0000 | Fe-Fe in the pair 2.795, Fe moments differ by 0.00, mean Fe-S by 0.000 | Fe 3.45 to 3.45, order kept, net -0.00 | force 3.5e-04
   Pna2_1  from Pcmn 0.0871 | Fe-Fe in the pair 2.874, Fe moments differ by 0.16, mean Fe-S by 0.063 | Fe 3.36 to 3.53, order kept, net 0.00 | force 3.9e-04

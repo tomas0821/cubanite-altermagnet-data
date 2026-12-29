@@ -13,7 +13,7 @@
       "orcid": "0009-0004-1597-004X"
     }
   ],
-  "description": "Quantum ESPRESSO input and output files, crystal structures (CIF) and analysis scripts for a first-principles study of the spin splitting of the bands of the antiferromagnetic mineral cubanite, CuFe2S3. Covered: spin-resolved bands with PBE, PBE+U, LDA+U and HSE06, relaxed Pcmn, Pna2_1 and P2_12_12_1 structures, magnetic orders, Gamma-point phonons, spin-orbit coupling and the Hubbard U from linear response. See README.md for the folder that belongs to each table and figure.",
+  "description": "Quantum ESPRESSO input and output files, crystal structures (CIF) and analysis scripts for a first-principles study of the spin splitting of the bands of the antiferromagnetic mineral cubanite, CuFe2S3. Covered: spin-resolved bands with PBE, PBE+U, LDA+U and HSE06, relaxed Pcmn, Pna2_1 and P2_12_12_1 structures, magnetic orders, Gamma-point phonons, spin-orbit coupling, the Hubbard U from linear response and orbital projections. See README.md for the folder that belongs to each table and figure.",
   "license": "cc-by-4.0",
   "keywords": [
     "altermagnetism",

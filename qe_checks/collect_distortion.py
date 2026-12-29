@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Does the distortion toward Pna2_1 depend on U? Pcmn and Pna2_1 relaxed at the measured cell with three settings of U, read from relax.out.
+"""Does the distortion toward Pna2_1 depend on U? Pcmn and Pna2_1 relaxed at the measured cell with four settings of U, read from relax.out.
   python3 qe_checks/collect_distortion.py            table of the end points
   python3 qe_checks/collect_distortion.py steps      also the energy and the distance from Pcmn at every step of the Pna2_1 runs"""
 import itertools, pathlib, re, sys
@@ -8,7 +8,7 @@ sys.path[:0] = [str(ROOT/"qe_relax_split"), str(ROOT/"qe_split_test")]
 from crystal import EXP_CELL, PCMN, PNA21, dist, symmetrise
 from after_relax import geometry, last, moments
 RY = 13605.693/4                                                                     # meV per formula unit
-SETS = {"none": ("qe_checks/x_u0_pcmn", "qe_checks/x_u0_pna21"), "4.5 / 8": ("qe_checks/x_fe45cu8_pcmn", "qe_checks/x_fe45cu8_pna21"), "6 / 8": ("qe_relax_split/pcmn_fix", "qe_relax_split/pna21_fix")}
+SETS = {"none": ("qe_checks/x_u0_pcmn", "qe_checks/x_u0_pna21"), "4.5 / 8": ("qe_checks/x_fe45cu8_pcmn", "qe_checks/x_fe45cu8_pna21"), "6 / 0": ("qe_checks/x_fe6cu0_pcmn", "qe_checks/x_fe6cu0_pna21"), "6 / 8": ("qe_relax_split/pcmn_fix", "qe_relax_split/pna21_fix")}
 
 def read(d):
     t = (ROOT/d/"relax.out").read_text(errors="ignore")

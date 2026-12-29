@@ -1,0 +1,11 @@
+! Cubanite, measured Pcmn: projections of ../cubanite_hse/nc_pbeu_cu0_peak (U 6 eV on Fe, none on Cu)
+&PROJWFC
+   prefix = 'cub_nc_pbeu_cu0_peak'
+   outdir = '../cubanite_hse/nc_pbeu_cu0_peak/tmp'
+   lsym = .false.
+   filproj = 'pbeu_cu0'
+   filpdos = 'pbeu_cu0'
+   ngauss = 0
+   degauss = 0.01
+   DeltaE = 0.02
+/
